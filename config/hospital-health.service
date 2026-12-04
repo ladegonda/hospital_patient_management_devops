@@ -1,0 +1,10 @@
+[Unit]
+Description=HopeCare Hospital application health check
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=hospitalapp
+Group=hospitalapp
+ExecStart=/opt/hospital-management/scripts/health-check.sh http://127.0.0.1:3000/health

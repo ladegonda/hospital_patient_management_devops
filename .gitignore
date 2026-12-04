@@ -1,0 +1,14 @@
+# Node.js
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Runtime data and logs
+*.db
+*.sqlite
+*.log
+
+# Windows metadata
+*:Zone.Identifier/app/data/

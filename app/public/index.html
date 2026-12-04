@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6f9">
+    <title>HopeCare | Patient Management</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main id="auth-screen" class="auth-screen">
+      <div class="login-layout">
+        <section class="login-intro">
+          <a class="brand login-brand" href="/" aria-label="HopeCare home">
+            <span class="brand-mark" aria-hidden="true">H</span>
+            <span>HopeCare<span class="brand-subtitle">Hospital</span></span>
+          </a>
+          <div class="intro-copy">
+            <p class="eyebrow">PATIENT SERVICES PLATFORM</p>
+            <h1>Care coordination,<br>made clearer.</h1>
+            <p>One calm workspace for patient records, appointments, and authorized staff.</p>
+            <ul class="intro-features">
+              <li><span aria-hidden="true">✓</span> Keep demo records organized</li>
+              <li><span aria-hidden="true">✓</span> Coordinate visits in one place</li>
+              <li><span aria-hidden="true">✓</span> Give each role the right access</li>
+            </ul>
+          </div>
+          <div class="intro-disclaimer">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span><strong>Demo environment</strong><br>Never enter real patient information.</span>
+          </div>
+        </section>
+
+        <section class="auth-card" aria-labelledby="login-title">
+          <p class="eyebrow">STAFF PORTAL</p>
+          <h2 id="login-title">Welcome back</h2>
+          <p class="auth-description">Sign in with the account provided by your administrator.</p>
+          <form id="login-form" class="auth-form">
+            <label for="login-email">Work email</label>
+            <input id="login-email" name="email" type="email" maxlength="254" autocomplete="username" placeholder="name@hospital.example" required>
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" maxlength="128" autocomplete="current-password" placeholder="Enter your password" required>
+            <button class="button button-primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          </form>
+          <p id="auth-message" class="auth-message" role="alert" hidden></p>
+          <p class="auth-help">Need access? Contact your system administrator.</p>
+        </section>
+      </div>
+    </main>
+
+    <div id="app-shell" class="app-shell" hidden>
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand sidebar-brand" href="#overview" aria-label="HopeCare dashboard">
+          <span class="brand-mark" aria-hidden="true">H</span>
+          <span>HopeCare<span class="brand-subtitle">Hospital</span></span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="main-nav" aria-label="Workspace pages">
+          <a class="nav-item" href="#overview" data-page="overview">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><rect x="14" y="14" width="6" height="6" rx="1"></rect></svg>
+            <span>Overview</span>
+          </a>
+          <a class="nav-item" href="#patients" data-page="patients">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 3.5 4.8"></path></svg>
+            <span>Patients</span>
+          </a>
+          <a class="nav-item" href="#appointments" data-page="appointments">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"></rect><path d="M8 3.5v5M16 3.5v5M4 10h16"></path></svg>
+            <span>Appointments</span>
+          </a>
+          <a class="nav-item" href="#care" data-page="care">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z"></path><path d="M9 12h6M12 9v6"></path></svg>
+            <span>Care workflow</span>
+          </a>
+          <a id="users-nav" class="nav-item" href="#users" data-page="users" hidden>
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 11a3 3 0 1 0 0-6M17 14a5 5 0 0 1 3.5 4.8"></path></svg>
+            <span>User management</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="demo-badge"><span class="status-dot" aria-hidden="true"></span> DEMO WORKSPACE</div>
+          <p>Sample data only.<br>Not for clinical use.</p>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div class="page-heading">
+            <p class="eyebrow">HOPECARE HOSPITAL</p>
+            <h1 id="page-title">Overview</h1>
+          </div>
+          <div class="topbar-actions">
+            <div class="account-chip">
+              <span id="current-user-initial" class="account-avatar" aria-hidden="true">H</span>
+              <span class="account-copy">
+                <span id="current-user" class="account-name"></span>
+                <span id="current-role" class="account-role"></span>
+              </span>
+            </div>
+            <button id="logout-button" class="sign-out-button" type="button"><span aria-hidden="true">↪</span> Sign out</button>
+          </div>
+        </header>
+
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <main class="main-content">
+          <section id="page-overview" class="page-view" aria-labelledby="overview-title">
+            <div class="welcome-panel">
+              <div>
+                <div class="welcome-meta"><p class="eyebrow">YOUR WORKSPACE</p><p id="today-label" class="welcome-date"></p></div>
+                <h2 id="overview-title">Welcome back</h2>
+                <p>Here is the latest activity across the demo service.</p>
+              </div>
+              <div class="welcome-actions">
+                <a class="button button-light" href="#patients" data-page="patients">View patients <span aria-hidden="true">→</span></a>
+                <a class="button button-outline" href="#appointments" data-page="appointments">Appointments</a>
+              </div>
+            </div>
+
+            <div class="stat-grid" aria-live="polite">
+              <article class="stat-card">
+                <span class="stat-icon mint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0"></path></svg>
+                </span>
+                <p>Registered patients</p><strong id="patient-count">—</strong><span class="stat-caption">Demo records</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"></rect><path d="M8 3.5v5M16 3.5v5M4 10h16"></path></svg>
+                </span>
+                <p>Scheduled appointments</p><strong id="appointment-count">—</strong><span class="stat-caption">Currently scheduled</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon lilac" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"></path></svg>
+                </span>
+                <p>Departments</p><strong id="department-count">—</strong><span class="stat-caption">Available services</span>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon peach" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"></path></svg>
+                </span>
+                <p>Service status</p><strong id="service-status" class="status-value">—</strong><span class="stat-caption">API health</span>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <section class="panel">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">NEXT ON THE SCHEDULE</p><h2>Upcoming appointments</h2></div>
+                  <a class="text-link" href="#appointments" data-page="appointments">View all <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Patient</th><th>Department</th><th>Date</th><th>Status</th></tr></thead>
+                    <tbody id="overview-appointments"></tbody>
+                  </table>
+                  <p id="overview-appointments-empty" class="empty-state" hidden>No appointments to show.</p>
+                </div>
+              </section>
+              <aside class="panel overview-note">
+                <span class="note-icon" aria-hidden="true">i</span>
+                <div><h2>About this workspace</h2><p>Only fictional demo data is used. Patient and appointment records are temporary and reset when the service restarts.</p></div>
+              </aside>
+            </div>
+          </section>
+
+          <section id="page-patients" class="page-view" aria-labelledby="patients-title" hidden>
+            <div class="page-intro">
+              <div><p class="eyebrow">PATIENT DIRECTORY</p><h2 id="patients-title">Patients</h2><p>Search and manage fictional demonstration records.</p></div>
+              <span class="page-count" id="patient-list-count">0 records</span>
+            </div>
+            <div class="page-grid">
+              <section class="panel">
+                <div class="panel-heading"><h3>All patients</h3></div>
+                <label class="search-box">
+                  <span class="visually-hidden">Search patients</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+                  <input id="patient-search" type="search" placeholder="Search name or patient code">
+                </label>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Patient</th><th>Code</th><th>Age</th><th>Sex</th><th>Actions</th></tr></thead>
+                    <tbody id="patients-table"></tbody>
+                  </table>
+                  <p id="patients-empty" class="empty-state" hidden>No patients match your search.</p>
+                </div>
+              </section>
+              <section class="panel form-panel">
+                <div class="panel-heading"><div><p class="eyebrow">PATIENT RECORD</p><h3 id="patient-form-title">Add a patient</h3></div></div>
+                <form id="patient-form">
+                  <label for="patient-name">Full name</label>
+                  <input id="patient-name" name="name" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Taylor Example" required>
+                  <div class="form-row">
+                    <div><label for="patient-age">Age</label><input id="patient-age" name="age" type="number" min="0" max="120" placeholder="Age" required></div>
+                    <div><label for="patient-sex">Sex</label><select id="patient-sex" name="sex" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></div>
+                  </div>
+                  <button class="button button-primary" type="submit"><span id="patient-submit-label">Add patient</span><span aria-hidden="true">＋</span></button>
+                  <button id="patient-cancel-edit" class="button button-secondary" type="button" hidden>Cancel edit</button>
+                </form>
+              </section>
+            </div>
+          </section>
+
+          <section id="page-appointments" class="page-view" aria-labelledby="appointments-title" hidden>
+            <div class="page-intro">
+              <div><p class="eyebrow">VISIT PLANNING</p><h2 id="appointments-title">Appointments</h2><p>Schedule and update patient visits.</p></div>
+              <span class="page-count" id="appointment-list-count">0 visits</span>
+            </div>
+            <div class="page-grid">
+              <section class="panel">
+                <div class="panel-heading"><h3>Appointment list</h3></div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Patient</th><th>Department</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody id="appointments-table"></tbody>
+                  </table>
+                  <p id="appointments-empty" class="empty-state" hidden>No appointments have been scheduled.</p>
+                </div>
+              </section>
+              <section class="panel form-panel">
+                <div class="panel-heading"><div><p class="eyebrow">VISIT DETAILS</p><h3 id="appointment-form-title">Schedule a visit</h3></div></div>
+                <form id="appointment-form">
+                  <label for="appointment-patient">Patient</label><select id="appointment-patient" name="patientCode" required></select>
+                  <label for="appointment-department">Department</label><select id="appointment-department" name="department" required></select>
+                  <label for="appointment-date">Date</label><input id="appointment-date" name="date" type="date" required>
+                  <button class="button button-primary" type="submit"><span id="appointment-submit-label">Schedule visit</span><span aria-hidden="true">→</span></button>
+                  <button id="appointment-cancel-edit" class="button button-secondary" type="button" hidden>Cancel edit</button>
+                </form>
+              </section>
+            </div>
+          </section>
+
+          <section id="page-care" class="page-view" aria-labelledby="care-title" hidden>
+            <div class="page-intro">
+              <div><p class="eyebrow">NURSE & CLINICIAN HANDOFF</p><h2 id="care-title">Care workflow</h2><p>Coordinate a demo encounter from patient arrival through medication administration.</p></div>
+              <span class="page-count" id="encounters-count">0 encounters</span>
+            </div>
+            <div class="page-grid care-intake-grid">
+              <section class="panel">
+                <div class="panel-heading"><h3>Active encounters</h3></div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Patient</th><th>Arrival</th><th>Progress</th><th>Open</th></tr></thead>
+                    <tbody id="encounters-table"></tbody>
+                  </table>
+                  <p id="encounters-empty" class="empty-state" hidden>No encounters yet. Check in a patient to start a handoff.</p>
+                </div>
+              </section>
+              <section id="check-in-panel" class="panel form-panel">
+                <div class="panel-heading"><div><p class="eyebrow">PATIENT ARRIVAL</p><h3>Check in patient</h3></div></div>
+                <form id="encounter-form">
+                  <label for="encounter-patient">Patient</label><select id="encounter-patient" name="patientCode" required></select>
+                  <label for="arrival-note">Arrival handoff</label><textarea id="arrival-note" name="arrivalNote" maxlength="1000" rows="3" placeholder="Optional context for the care team"></textarea>
+                  <button class="button button-primary" type="submit">Start encounter <span aria-hidden="true">→</span></button>
+                </form>
+              </section>
+            </div>
+
+            <section id="encounter-detail" class="panel care-detail" hidden>
+              <div class="panel-heading">
+                <div><p class="eyebrow">SHARED CARE RECORD</p><h3 id="encounter-heading">Encounter</h3></div>
+                <span id="encounter-status" class="appointment-status"></span>
+              </div>
+              <div class="care-detail-grid">
+                <section id="triage-panel" class="care-step-panel">
+                  <div class="panel-heading"><div><p class="eyebrow">NURSING</p><h3>Nurse triage</h3></div></div>
+                  <div id="triage-summary" class="triage-summary" hidden></div>
+                  <form id="triage-form" class="care-form">
+                    <div class="form-row">
+                      <div><label for="triage-temperature">Temperature (°C)</label><input id="triage-temperature" name="temperatureC" type="number" min="30" max="45" step="0.1" required></div>
+                      <div><label for="triage-bp">Blood pressure</label><input id="triage-bp" name="bloodPressure" maxlength="7" placeholder="120/80" pattern="[0-9]{2,3}/[0-9]{2,3}" required></div>
+                    </div>
+                    <div class="form-row">
+                      <div><label for="triage-pulse">Pulse (bpm)</label><input id="triage-pulse" name="pulseBpm" type="number" min="20" max="250" required></div>
+                      <div><label for="triage-oxygen">Oxygen saturation (%)</label><input id="triage-oxygen" name="oxygenSaturation" type="number" min="50" max="100" required></div>
+                    </div>
+                    <label for="triage-notes">Nursing notes</label><textarea id="triage-notes" name="notes" maxlength="1000" rows="3" placeholder="Demo notes only"></textarea>
+                    <button class="button button-primary" type="submit">Save triage <span aria-hidden="true">✓</span></button>
+                  </form>
+                </section>
+
+                <section id="orders-panel" class="care-step-panel">
+                  <div class="panel-heading"><div><p class="eyebrow">CLINICIAN</p><h3>Medication orders</h3></div></div>
+                  <form id="medication-form" class="care-form">
+                    <label for="medication-name">Medication</label><input id="medication-name" name="medication" maxlength="100" required>
+                    <div class="form-row">
+                      <div><label for="medication-dose">Dose</label><input id="medication-dose" name="dose" maxlength="100" required></div>
+                      <div><label for="medication-route">Route</label><input id="medication-route" name="route" maxlength="100" placeholder="e.g. oral" required></div>
+                    </div>
+                    <label for="medication-frequency">Frequency / instructions</label><input id="medication-frequency" name="frequency" maxlength="100" required>
+                    <p class="field-help">Demo documentation only. This app does not provide prescribing guidance.</p>
+                    <button class="button button-primary" type="submit">Record order <span aria-hidden="true">＋</span></button>
+                  </form>
+                  <div class="table-wrap">
+                    <table>
+                      <thead><tr><th>Medication order</th><th>Status</th><th>Action</th></tr></thead>
+                      <tbody id="medication-orders"></tbody>
+                    </table>
+                    <p id="medication-orders-empty" class="empty-state" hidden>No medication orders recorded.</p>
+                  </div>
+                </section>
+              </div>
+
+              <section class="care-communication">
+                <div class="panel-heading"><div><p class="eyebrow">TEAM HANDOFF</p><h3>Encounter timeline</h3></div></div>
+                <ol id="encounter-timeline" class="timeline"></ol>
+                <form id="handoff-form" class="care-form handoff-form">
+                  <label for="handoff-message">Share an update with the care team</label>
+                  <textarea id="handoff-message" name="message" maxlength="1000" rows="3" placeholder="Write a concise handoff note" required></textarea>
+                  <button class="button button-outline" type="submit">Add to timeline <span aria-hidden="true">→</span></button>
+                </form>
+              </section>
+            </section>
+          </section>
+
+          <section id="page-users" class="page-view" aria-labelledby="users-title" hidden>
+            <div class="page-intro">
+              <div><p class="eyebrow">ACCESS CONTROL</p><h2 id="users-title">User management</h2><p>Create nurse, clinician, and administrator accounts.</p></div>
+              <span class="page-count" id="users-count">0 users</span>
+            </div>
+            <div class="page-grid">
+              <section class="panel">
+                <div class="panel-heading"><h3>System users</h3></div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th><th>Actions</th></tr></thead>
+                    <tbody id="users-table"></tbody>
+                  </table>
+                  <p id="users-empty" class="empty-state" hidden>No user accounts found.</p>
+                </div>
+              </section>
+              <section class="panel form-panel">
+                <div class="panel-heading"><div><p class="eyebrow">ADMINISTRATION</p><h3>Create user</h3></div></div>
+                <form id="user-form">
+                  <label for="user-name">Full name</label><input id="user-name" name="name" type="text" maxlength="80" autocomplete="off" required>
+                  <label for="user-email">Work email</label><input id="user-email" name="email" type="email" maxlength="254" autocomplete="off" required>
+                  <label for="user-role">Role</label>
+                  <select id="user-role" name="role" required><option value="nurse">Nurse</option><option value="clinician">Clinician</option><option value="admin">Administrator</option></select>
+                  <label for="user-password">Initial password</label><input id="user-password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+                  <p class="field-help">Use at least 12 characters. Share the password securely.</p>
+                  <button class="button button-primary" type="submit">Create account <span aria-hidden="true">＋</span></button>
+                </form>
+              </section>
+            </div>
+          </section>
+        </main>
+        <footer class="workspace-footer">HopeCare demo · Patient and appointment records are temporary · Not for clinical use</footer>
+      </div>
+    </div>
+  </body>
+</html>
