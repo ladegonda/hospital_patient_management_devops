@@ -66,3 +66,10 @@ sudo privileges. Adjust service paths if you install scripts elsewhere.
 ## Assessment evidence
 Capture your own screenshots and actual command outputs. Do not submit
 illustrative output as proof of personal execution.
+## Health Check
+
+The hospital application provides a health check endpoint
+to monitor application availability.
+
+
+Endpoint: http://localhost:3000/health
